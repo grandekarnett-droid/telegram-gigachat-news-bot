@@ -1,0 +1,42 @@
+Деплой на VPS (Timeweb Cloud, Ubuntu 22.04+)
+============================================
+
+Стек: Python 3.10+, systemd, один процесс news_bot.py.
+
+1) На сервере установите Python и git (если нужно):
+   sudo apt update && sudo apt install -y python3 python3-venv python3-pip git
+
+2) Скопируйте проект на сервер, например:
+   /var/www/telegram-gigachat-news-bot
+   (scp, rsync, git clone — как удобно.)
+
+3) В каталоге проекта:
+   python3 -m venv venv
+   ./venv/bin/pip install --upgrade pip
+   ./venv/bin/pip install -r requirements.txt
+
+4) Секреты:
+   cp .env.example .env
+   nano .env
+   Заполните TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, GIGACHAT_AUTH_KEY.
+
+5) Проверка вручную:
+   cd /var/www/telegram-gigachat-news-bot
+   ./venv/bin/python news_bot.py
+   Остановка: Ctrl+C
+
+6) Автозапуск (systemd):
+   Отредактируйте deploy/news-bot.service: User, WorkingDirectory, пути к venv и news_bot.py
+   под ваш каталог и пользователя.
+
+   sudo cp deploy/news-bot.service /etc/systemd/system/news-bot.service
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now news-bot
+
+   Логи: journalctl -u news-bot -f
+
+7) Права (если User=www-data):
+   sudo chown -R www-data:www-data /var/www/telegram-gigachat-news-bot
+   (учтите: .env с секретами должен быть читаем процессом бота.)
+
+Порты наружу открывать не нужно: бот сам ходит в Telegram и GigaChat по HTTPS.

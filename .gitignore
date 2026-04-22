@@ -1,0 +1,18 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.idea/
+.vscode/
+
+# Рабочие файлы бота
+bot_history.txt
+telegram_history.txt
+gigachat_news.jpg
+gigachat_image_response.json
+tg_web_anim_*
+tg_web_photo_*
+*.session
+*.session-journal

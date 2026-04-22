@@ -1,0 +1,27 @@
+# systemd: новостной бот (GigaChat + Telegram)
+# Подставьте WorkingDirectory и пользователя под свой сервер Timeweb.
+#
+# Установка:
+#   sudo cp deploy/news-bot.service /etc/systemd/system/news-bot.service
+#   sudo nano /etc/systemd/system/news-bot.service   # проверьте пути
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now news-bot
+#
+# Логи: journalctl -u news-bot -f
+
+[Unit]
+Description=Telegram news bot (GigaChat + RSS / TG Web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/telegram-gigachat-news-bot
+ExecStart=/var/www/telegram-gigachat-news-bot/venv/bin/python /var/www/telegram-gigachat-news-bot/news_bot.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
